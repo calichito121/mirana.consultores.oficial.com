@@ -5,9 +5,7 @@ Proyecto final del curso **Inteligencia Artificial y Machine Learning** (UAP). S
 módulo de **machine learning** (clasificación de intención con scikit-learn). Todo es **gratuito y de código abierto**
 (Python, Streamlit, SQLite, pandas, scikit-learn, joblib).
 
-> ⚠️ **Prototipo académico.** Todos los datos de demostración y de entrenamiento son **sintéticos**. El asistente **no
-> diagnostica, no receta y no recomienda tratamientos**; las consultas sensibles se derivan a la obstetra. Los signos de
-> alarma, los textos de preparación y los horarios incluidos son **ejemplos** que la obstetra debe validar antes de un uso real.
+
 
 ## Qué incluye
 | Parte | Descripción |
