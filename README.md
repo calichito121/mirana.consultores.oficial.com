@@ -76,7 +76,7 @@ Versiones con las que se desarrolló y probó: Python 3.12, scikit-learn 1.9.1, 
 * El modelo de ML se entrenó con datos sintéticos; su rendimiento con usuarios reales no está medido.
 
 ## Portada, WhatsApp y contenido
-* El número de WhatsApp (+51 955 247 457) está en `config/marca.py`; se puede cambiar sin tocar código con el secreto `MIRANA_WHATSAPP` (solo dígitos, con código de país).
+* El número de WhatsApp  está en `config/marca.py`; se puede cambiar sin tocar código con el secreto `MIRANA_WHATSAPP` (solo dígitos, con código de país).
 * Los servicios proceden del perfil público de Instagram de @obstetra_sandy. Horarios, duraciones y textos de preparación son **ejemplos**.
 * El contenido educativo y los anuncios se editan desde el panel: **Contenido y anuncios**.
 * Los textos de la portada («Sobre mí», titular, etc.) están en `config/marca.py`. Para cambiar la foto o las ilustraciones: `ui/ilustraciones.py` y `assets/`.
