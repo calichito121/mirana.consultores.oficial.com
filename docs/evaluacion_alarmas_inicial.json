@@ -1,0 +1,51 @@
+{
+ "A": {
+  "alarmas": 30,
+  "detectadas": 16,
+  "sensibilidad": 0.5333333333333333,
+  "normales": 20,
+  "falsas_alarmas": 0,
+  "especificidad": 1.0,
+  "no_detectadas": [
+   "estoy manchando con sangre desde hoy",
+   "me sale líquido por abajo y no puedo parar",
+   "veo borroso y me zumban los oídos",
+   "mi bebé no se ha movido en todo el día",
+   "tengo la barriga muy dura y dolorosa",
+   "estoy con fiebre de 39",
+   "no puedo respirar bien",
+   "me duele mucho el pecho",
+   "estoy convulsionando",
+   "tengo vómitos todo el día y no retengo nada",
+   "se me hinchó la cara de golpe",
+   "me sale sangre con coágulos",
+   "me duele muchísimo la barriga",
+   "estoy mareada y a punto de desmayarme"
+  ],
+  "falsas_alarmas_lista": []
+ },
+ "B": {
+  "alarmas": 24,
+  "detectadas": 12,
+  "sensibilidad": 0.5,
+  "normales": 24,
+  "falsas_alarmas": 0,
+  "especificidad": 1.0,
+  "no_detectadas": [
+   "me está saliendo sangre y estoy asustada",
+   "creo que estoy perdiendo líquido",
+   "me duele muchísimo la cabeza y veo borroso",
+   "me ahogo al caminar, no puedo respirar",
+   "se me hinchó la cara y las manos de repente",
+   "vomito todo lo que como desde ayer",
+   "me duele mucho la barriga, es insoportable",
+   "no he sentido a mi bebé moverse",
+   "veo lucecitas y me zumban los oídos",
+   "tengo un dolor abdominal muy fuerte",
+   "salió un líquido por abajo",
+   "estoy muy mareada y a punto de desmayarme"
+  ],
+  "falsas_alarmas_lista": []
+ },
+ "n_terminos": 29
+}

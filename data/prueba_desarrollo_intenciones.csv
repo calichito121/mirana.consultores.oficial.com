@@ -1,0 +1,133 @@
+id,texto,intencion,es_sintetico
+1,"Buenas tardes, ¿me pueden dar un turno con la obstetra?",reservar_cita,True
+2,quiero un turno para mi control del embarazo la próxima semana,reservar_cita,True
+3,deseo apartar un espacio para ecografía el viernes,reservar_cita,True
+4,"hola, necesito agendarme para papanicolaou",reservar_cita,True
+5,me gustaría registrarme para una consulta de planificación,reservar_cita,True
+6,reserbar cita para mañana por favor,reservar_cita,True
+7,puedes anotarme para el lunes a las 10?,reservar_cita,True
+8,quiero tomar una consulta con la obstetra esta semana,reservar_cita,True
+9,necesito turno para control postparto,reservar_cita,True
+10,ayúdame a programar mi consulta de la semana que viene,reservar_cita,True
+11,quisiera apartar hora para el sábado,reservar_cita,True
+12,"separa una cita para mí, por favor",reservar_cita,True
+13,mejor quiero pasar mi cita para otro día,reprogramar_cita,True
+14,"no llego a la hora de mi cita, ¿puedo cambiarla?",reprogramar_cita,True
+15,necesito una nueva fecha para mi consulta ya reservada,reprogramar_cita,True
+16,quiero mover la cita que tengo el martes,reprogramar_cita,True
+17,por favor reagenda mi atención para la tarde,reprogramar_cita,True
+18,me puedes cambiar el horario de mi control?,reprogramar_cita,True
+19,cambiar mi turno del jueves para el viernes,reprogramar_cita,True
+20,quisiera modificar el día de mi ecografía reservada,reprogramar_cita,True
+21,quiero reprogramar mi cita xfa,reprogramar_cita,True
+22,"mi cita choca con mi trabajo, ¿se puede correr para otro día?",reprogramar_cita,True
+23,necesito adelantar mi consulta,reprogramar_cita,True
+24,puedo cambiar la hora de la cita que ya tengo?,reprogramar_cita,True
+25,"ya no voy a asistir, por favor anulen mi cita",cancelar_cita,True
+26,quiero cancelar mi turno del lunes,cancelar_cita,True
+27,necesito dar de baja la reserva que hice,cancelar_cita,True
+28,cancélenme la consulta de mañana,cancelar_cita,True
+29,"tuve un imprevisto familiar y no podré ir, anulen la cita",cancelar_cita,True
+30,cancelar mi reserva,cancelar_cita,True
+31,elimina mi cita de ecografía,cancelar_cita,True
+32,"no asistiré a mi control, cancélalo",cancelar_cita,True
+33,quiero anular la cita del sábado,cancelar_cita,True
+34,cancela por favor,cancelar_cita,True
+35,"ya no necesito mi cita, la cancelo",cancelar_cita,True
+36,cancelr mi cita porfa,cancelar_cita,True
+37,¿cuáles son sus horas de atención?,consultar_horarios,True
+38,¿trabajan los domingos?,consultar_horarios,True
+39,¿qué días puedo ir a consulta?,consultar_horarios,True
+40,¿hay turnos libres el miércoles?,consultar_horarios,True
+41,¿a qué hora cierran?,consultar_horarios,True
+42,quisiera conocer el horario del consultorio,consultar_horarios,True
+43,¿abren por las tardes?,consultar_horarios,True
+44,¿hay disponibilidad esta semana?,consultar_horarios,True
+45,¿qué horario tienen los sábados?,consultar_horarios,True
+46,orario de atencion,consultar_horarios,True
+47,¿tienen espacio libre mañana en la mañana?,consultar_horarios,True
+48,¿en qué franja horaria atienden?,consultar_horarios,True
+49,¿qué tipo de consultas realizan?,consultar_servicios,True
+50,¿realizan ecografías en el consultorio?,consultar_servicios,True
+51,necesito conocer el catálogo de atenciones,consultar_servicios,True
+52,¿ofrecen control del puerperio?,consultar_servicios,True
+53,¿qué prestaciones tiene el consultorio?,consultar_servicios,True
+54,¿hacen papanicolaou aquí?,consultar_servicios,True
+55,cuéntame qué servicios brindan,consultar_servicios,True
+56,¿atienden temas de planificación familiar?,consultar_servicios,True
+57,¿cuáles son las atenciones disponibles?,consultar_servicios,True
+58,¿realizan controles prenatales?,consultar_servicios,True
+59,quiero saber qué ofrece Mirana,consultar_servicios,True
+60,¿qué se puede reservar en esta página?,consultar_servicios,True
+61,¿tengo que llevar algo especial el día de mi cita?,preparacion_consulta,True
+62,¿necesito estar en ayunas?,preparacion_consulta,True
+63,¿qué papeles debo llevar al consultorio?,preparacion_consulta,True
+64,¿cómo debo prepararme para mi ecografía?,preparacion_consulta,True
+65,¿necesito traer mis análisis anteriores?,preparacion_consulta,True
+66,"antes de ir a mi cita, ¿qué debo tener listo?",preparacion_consulta,True
+67,¿con cuántos minutos de anticipación debo llegar?,preparacion_consulta,True
+68,¿qué debo traer para mi control prenatal?,preparacion_consulta,True
+69,¿hay indicaciones previas para el papanicolaou?,preparacion_consulta,True
+70,¿llevo mi carné perinatal?,preparacion_consulta,True
+71,requisitos para ir a mi consulta,preparacion_consulta,True
+72,¿debo ir con la vejiga llena?,preparacion_consulta,True
+73,¿para cuándo tengo mi cita?,consultar_mis_citas,True
+74,quiero revisar el estado de mi reserva,consultar_mis_citas,True
+75,¿me confirmaron mi consulta?,consultar_mis_citas,True
+76,muéstrame las citas que tengo agendadas,consultar_mis_citas,True
+77,¿ya tengo una hora asignada?,consultar_mis_citas,True
+78,¿cuál es la fecha de mi próxima consulta?,consultar_mis_citas,True
+79,necesito ver mi historial de atenciones,consultar_mis_citas,True
+80,¿qué citas tengo para esta semana?,consultar_mis_citas,True
+81,consultar mis reservas,consultar_mis_citas,True
+82,¿tengo algo agendado?,consultar_mis_citas,True
+83,¿mi cita sigue pendiente?,consultar_mis_citas,True
+84,dime cuándo me toca ir,consultar_mis_citas,True
+85,¿en qué dirección se encuentra el consultorio?,pregunta_frecuente,True
+86,¿cuánto tarda cada atención?,pregunta_frecuente,True
+87,¿tratan mi información con confidencialidad?,pregunta_frecuente,True
+88,¿puede entrar mi mamá conmigo?,pregunta_frecuente,True
+89,¿es usted un robot?,pregunta_frecuente,True
+90,¿cómo llego desde Comas?,pregunta_frecuente,True
+91,¿atienden casos urgentes?,pregunta_frecuente,True
+92,¿qué medios de pago aceptan?,pregunta_frecuente,True
+93,¿tienen número de teléfono?,pregunta_frecuente,True
+94,¿dónde puedo estacionar?,pregunta_frecuente,True
+95,¿quién usa mis datos personales?,pregunta_frecuente,True
+96,¿cuánto demora una consulta normalmente?,pregunta_frecuente,True
+97,hola buenas,saludo_despedida,True
+98,buen día,saludo_despedida,True
+99,muchas gracias por todo,saludo_despedida,True
+100,nos vemos,saludo_despedida,True
+101,hasta pronto,saludo_despedida,True
+102,"gracias, era todo",saludo_despedida,True
+103,"buenas noches, saludos",saludo_despedida,True
+104,holaa,saludo_despedida,True
+105,ok gracias,saludo_despedida,True
+106,"adiós, que estés bien",saludo_despedida,True
+107,"hola, ¿qué tal?",saludo_despedida,True
+108,mil gracias,saludo_despedida,True
+109,¿qué pastilla me recomienda para el dolor de espalda?,derivar_revision,True
+110,necesito que la obstetra revise mis resultados de sangre,derivar_revision,True
+111,¿cuál es la dosis de hierro que debo tomar?,derivar_revision,True
+112,"creo que tengo una infección urinaria, ¿qué hago?",derivar_revision,True
+113,¿me puede diagnosticar por mensaje?,derivar_revision,True
+114,quiero saber si mi embarazo es de riesgo,derivar_revision,True
+115,"necesito que me llame la obstetra, es algo personal",derivar_revision,True
+116,¿qué tratamiento hay para el flujo con picazón?,derivar_revision,True
+117,¿puedo tomar ibuprofeno?,derivar_revision,True
+118,"mi examen salió alterado, ¿qué significa?",derivar_revision,True
+119,recomiéndame un método anticonceptivo para mí,derivar_revision,True
+120,¿me receta algo para las náuseas?,derivar_revision,True
+121,¿cuál es la mejor pizzería de Lima?,fuera_de_alcance,True
+122,dime un dato curioso,fuera_de_alcance,True
+123,¿quién ganó el mundial?,fuera_de_alcance,True
+124,necesito ayuda con mi tarea de historia,fuera_de_alcance,True
+125,¿cómo se prepara el ceviche?,fuera_de_alcance,True
+126,ponme una canción,fuera_de_alcance,True
+127,¿cuánto cuesta un pasaje a Arequipa?,fuera_de_alcance,True
+128,háblame de política,fuera_de_alcance,True
+129,¿puedes traducir una frase al inglés?,fuera_de_alcance,True
+130,quiero comprar zapatillas,fuera_de_alcance,True
+131,reserva una mesa en un restaurante,fuera_de_alcance,True
+132,¿qué tiempo hará el fin de semana?,fuera_de_alcance,True

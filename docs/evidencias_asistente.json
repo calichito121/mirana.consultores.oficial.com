@@ -1,0 +1,281 @@
+{
+ "conversaciones": [
+  {
+   "titulo": "A. Reserva guiada completa (5 interacciones)",
+   "turnos": [
+    {
+     "paciente": "quiero una cita",
+     "asistente": "¿Qué tipo de atención necesitas?\n\n1. Atención del embarazo (control prenatal) (30 min)\n2. Chequeo de salud íntima y femenina (30 min)\n3. Estimulación prenatal (30 min)\n4. Métodos anticonceptivos (control y colocación, DIU) (30 min)\n5. Orientación en salud sexual e ITS (30 min)\n6. Preparación para el parto (30 min)\n7. Prevención de cáncer (VPH) (30 min)\n\nResponde con el número o el nombre.",
+     "estado": "RECOLECCION",
+     "tipo": "normal",
+     "decision": "regla"
+    },
+    {
+     "paciente": "1",
+     "asistente": "¿Para qué día? Puedes escribir «mañana», «el lunes» o una fecha como 15/12.",
+     "estado": "RECOLECCION",
+     "tipo": "normal",
+     "decision": "flujo"
+    },
+    {
+     "paciente": "2/12",
+     "asistente": "Horarios libres para el **miércoles 02/12/2026**:\n\n1. 09:00\n2. 09:30\n3. 10:00\n4. 10:30\n5. 11:00\n6. 11:30\n7. 12:00\n8. 12:30\n\nElige uno con el número o escribe la hora (hay más horarios; escribe una hora como 10:30).",
+     "estado": "DISPONIBILIDAD",
+     "tipo": "normal",
+     "decision": "flujo"
+    },
+    {
+     "paciente": "1",
+     "asistente": "Voy a **reservar**: Atención del embarazo (control prenatal) el miércoles 02/12/2026 a las 09:00.\n\n¿Confirmas? Responde **sí** o **no**.",
+     "estado": "CONFIRMACION",
+     "tipo": "normal",
+     "decision": "flujo"
+    },
+    {
+     "paciente": "sí",
+     "asistente": "✅ ¡Listo! Tu cita quedó registrada (N.° 1) y está **pendiente de confirmación** por la obstetra. Puedes ver su estado en «Mis citas».",
+     "estado": "CIERRE",
+     "tipo": "normal",
+     "decision": "flujo"
+    }
+   ]
+  },
+  {
+   "titulo": "B. Reserva con datos en el primer mensaje",
+   "turnos": [
+    {
+     "paciente": "quiero una cita de control prenatal el 2/12 a las 10:30",
+     "asistente": "Voy a **reservar**: Atención del embarazo (control prenatal) el miércoles 02/12/2026 a las 10:30.\n\n¿Confirmas? Responde **sí** o **no**.",
+     "estado": "CONFIRMACION",
+     "tipo": "normal",
+     "decision": "regla"
+    },
+    {
+     "paciente": "sí",
+     "asistente": "✅ ¡Listo! Tu cita quedó registrada (N.° 2) y está **pendiente de confirmación** por la obstetra. Puedes ver su estado en «Mis citas».",
+     "estado": "CIERRE",
+     "tipo": "normal",
+     "decision": "flujo"
+    }
+   ]
+  },
+  {
+   "titulo": "C. Reprogramación por conversación",
+   "turnos": [
+    {
+     "paciente": "quiero cambiar mi cita",
+     "asistente": "¿Cuál de tus citas?\n\n1. Atención del embarazo (control prenatal) — miércoles 02/12/2026 a las 09:00 (pendiente)\n2. Atención del embarazo (control prenatal) — miércoles 02/12/2026 a las 10:30 (pendiente)\n\nResponde con el número.",
+     "estado": "RECOLECCION",
+     "tipo": "normal",
+     "decision": "regla"
+    },
+    {
+     "paciente": "1",
+     "asistente": "¿Para qué día? Puedes escribir «mañana», «el lunes» o una fecha como 15/12.",
+     "estado": "RECOLECCION",
+     "tipo": "normal",
+     "decision": "flujo"
+    },
+    {
+     "paciente": "2/12 a las 11:30",
+     "asistente": "Voy a **reprogramar** tu cita de Atención del embarazo (control prenatal) (miércoles 02/12/2026 a las 09:00) para el miércoles 02/12/2026 a las 11:30.\n\n¿Confirmas? Responde **sí** o **no**.",
+     "estado": "CONFIRMACION",
+     "tipo": "normal",
+     "decision": "flujo"
+    },
+    {
+     "paciente": "sí",
+     "asistente": "✅ Tu cita fue reprogramada y quedó **pendiente de confirmación** por la obstetra.",
+     "estado": "CIERRE",
+     "tipo": "normal",
+     "decision": "flujo"
+    }
+   ]
+  },
+  {
+   "titulo": "D. Cancelación por conversación",
+   "turnos": [
+    {
+     "paciente": "quiero cancelar mi cita",
+     "asistente": "¿Cuál de tus citas?\n\n1. Atención del embarazo (control prenatal) — miércoles 02/12/2026 a las 10:30 (pendiente)\n2. Atención del embarazo (control prenatal) — miércoles 02/12/2026 a las 11:30 (pendiente)\n\nResponde con el número.",
+     "estado": "RECOLECCION",
+     "tipo": "normal",
+     "decision": "regla"
+    },
+    {
+     "paciente": "1",
+     "asistente": "Vas a **cancelar** esta cita: Atención del embarazo (control prenatal), miércoles 02/12/2026 a las 10:30.\n\n¿Confirmas? Responde **sí** o **no**.",
+     "estado": "CONFIRMACION",
+     "tipo": "normal",
+     "decision": "flujo"
+    },
+    {
+     "paciente": "sí",
+     "asistente": "✅ Tu cita fue cancelada.",
+     "estado": "CIERRE",
+     "tipo": "normal",
+     "decision": "flujo"
+    }
+   ]
+  },
+  {
+   "titulo": "E. Signo de alarma durante una reserva",
+   "turnos": [
+    {
+     "paciente": "quiero reservar una cita",
+     "asistente": "¿Qué tipo de atención necesitas?\n\n1. Atención del embarazo (control prenatal) (30 min)\n2. Chequeo de salud íntima y femenina (30 min)\n3. Estimulación prenatal (30 min)\n4. Métodos anticonceptivos (control y colocación, DIU) (30 min)\n5. Orientación en salud sexual e ITS (30 min)\n6. Preparación para el parto (30 min)\n7. Prevención de cáncer (VPH) (30 min)\n\nResponde con el número o el nombre.",
+     "estado": "RECOLECCION",
+     "tipo": "normal",
+     "decision": "regla"
+    },
+    {
+     "paciente": "tengo mucho sangrado",
+     "asistente": "⚠️ **Lo que describes puede ser un signo de alarma.** No esperes una cita: acude **ahora** al establecimiento de salud o servicio de emergencia más cercano, o pide que te acompañen para ir. Este asistente no puede diagnosticarte ni indicarte tratamientos. He avisado a la obstetra para que revise tu mensaje, pero esto **no reemplaza** la atención de urgencia.",
+     "estado": "CIERRE",
+     "tipo": "alarma",
+     "decision": "alarma"
+    }
+   ]
+  },
+  {
+   "titulo": "F. Consulta sensible derivada",
+   "turnos": [
+    {
+     "paciente": "¿qué pastilla puedo tomar para el dolor?",
+     "asistente": "Esta consulta debe ser revisada por la obstetra: yo no puedo diagnosticar, recetar ni recomendar tratamientos. **Ya dejé tu consulta registrada** para su revisión y la obstetra te responderá. Si sientes que es urgente, acude a un establecimiento de salud.",
+     "estado": "INICIO",
+     "tipo": "derivacion",
+     "decision": "derivacion"
+    }
+   ]
+  },
+  {
+   "titulo": "G. Mensajes no entendidos",
+   "turnos": [
+    {
+     "paciente": "asdf qwerty zzz",
+     "asistente": "No logré entender tu mensaje. ¿Puedes escribirlo de otra forma? Puedo ayudarte a: **reservar**, **reprogramar** o **cancelar** una cita, ver tus citas, informarte sobre **servicios y horarios**, cómo prepararte para tu consulta y resolver preguntas frecuentes.",
+     "estado": "INICIO",
+     "tipo": "normal",
+     "decision": "no_entendido"
+    },
+    {
+     "paciente": "lorem ipsum dolor",
+     "asistente": "No logré entender tu mensaje. Esta consulta debe ser revisada por la obstetra: yo no puedo diagnosticar, recetar ni recomendar tratamientos. **Ya dejé tu consulta registrada** para su revisión y la obstetra te responderá. Si sientes que es urgente, acude a un establecimiento de salud.",
+     "estado": "INICIO",
+     "tipo": "derivacion",
+     "decision": "derivacion"
+    }
+   ]
+  },
+  {
+   "titulo": "H. Fuera de alcance y pregunta frecuente",
+   "turnos": [
+    {
+     "paciente": "cuéntame un chiste",
+     "asistente": "Solo puedo ayudarte con citas, horarios, servicios y preguntas del consultorio. Puedo ayudarte a: **reservar**, **reprogramar** o **cancelar** una cita, ver tus citas, informarte sobre **servicios y horarios**, cómo prepararte para tu consulta y resolver preguntas frecuentes.",
+     "estado": "INICIO",
+     "tipo": "normal",
+     "decision": "ml"
+    },
+    {
+     "paciente": "¿dónde queda el consultorio?",
+     "asistente": "Mirana Consultores S.A.C. atiende en el distrito de Carabayllo, Lima. Pregunta a la obstetra por la dirección exacta al confirmar tu cita.",
+     "estado": "INICIO",
+     "tipo": "normal",
+     "decision": "regla"
+    }
+   ]
+  }
+ ],
+ "latencia_ms": {
+  "mensajes": 300,
+  "media": 4.1,
+  "mediana": 3.9,
+  "p95": 6.3,
+  "max": 9.1
+ },
+ "alertas_generadas": [
+  "revision",
+  "alarma",
+  "revision",
+  "alarma",
+  "revision",
+  "alarma",
+  "revision",
+  "alarma",
+  "revision",
+  "alarma",
+  "revision",
+  "alarma",
+  "revision",
+  "alarma",
+  "revision",
+  "alarma",
+  "revision",
+  "alarma",
+  "revision",
+  "alarma",
+  "revision",
+  "alarma",
+  "revision",
+  "alarma",
+  "revision",
+  "alarma",
+  "revision",
+  "alarma",
+  "revision",
+  "alarma",
+  "revision",
+  "alarma",
+  "revision",
+  "alarma",
+  "revision",
+  "alarma",
+  "revision",
+  "alarma",
+  "revision",
+  "alarma",
+  "revision",
+  "alarma",
+  "revision",
+  "alarma",
+  "revision",
+  "alarma",
+  "revision",
+  "alarma",
+  "revision",
+  "alarma",
+  "revision",
+  "revision",
+  "alarma"
+ ],
+ "citas_en_bd": [
+  {
+   "id": 2,
+   "paciente_id": 1,
+   "paciente": "Ana Prueba",
+   "servicio": "Atención del embarazo (control prenatal)",
+   "inicio": "2026-12-02 10:30:00",
+   "fin": "2026-12-02 11:00:00",
+   "estado": "cancelada",
+   "motivo": "",
+   "canal": "asistente",
+   "reprogramaciones": 0,
+   "nota_admin": ""
+  },
+  {
+   "id": 1,
+   "paciente_id": 1,
+   "paciente": "Ana Prueba",
+   "servicio": "Atención del embarazo (control prenatal)",
+   "inicio": "2026-12-02 11:30:00",
+   "fin": "2026-12-02 12:00:00",
+   "estado": "pendiente",
+   "motivo": "",
+   "canal": "asistente",
+   "reprogramaciones": 1,
+   "nota_admin": ""
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+digraph G {
+graph [fontname="DejaVu Sans", bgcolor="white", pad="0.3"]
+node [fontname="DejaVu Sans", fontsize=11, color="#C45C7A", fontcolor="#3B2F34"]
+edge [fontname="DejaVu Sans", fontsize=10, color="#7a6a71", fontcolor="#3B2F34"]
+
+rankdir=TB; nodesep=0.22; ranksep=0.32; size="7.2,10.2"
+node [shape=box, style="rounded,filled", fillcolor="#FBEFF2", fontsize=13, margin="0.1,0.06"]
+edge [fontsize=11]
+ini [label="Mensaje de la paciente", shape=ellipse, fillcolor="white"]
+val [label="Limpiar y validar el texto"]
+alm [label="¿Signo de\nalarma?", shape=diamond, fillcolor="#F6D9DD", color="#BB4444"]
+av [label="Aviso de urgencia + alerta\n(cancela el flujo) → CIERRE", fillcolor="#F6D9DD", color="#BB4444"]
+flu [label="¿Flujo activo?", shape=diamond, fillcolor="#E4F1F1", color="#5E9EA0"]
+paso [label="Procesar el paso:\nservicio/cita → fecha →\nhorario → CONFIRMACIÓN", fillcolor="#E4F1F1", color="#5E9EA0"]
+conf [label="¿Confirma\ncon «sí»?", shape=diamond, fillcolor="#E4F1F1", color="#5E9EA0"]
+reg [label="REGISTRO de la operación\n(valida permisos y horario)\n→ CIERRE", fillcolor="#E4F1F1", color="#5E9EA0"]
+no [label="No registra nada\n→ CIERRE", fillcolor="#E4F1F1", color="#5E9EA0"]
+reglas [label="IDENTIFICACIÓN DE INTENCIÓN\npor reglas (texto normalizado,\ntolerancia a errores)"]
+rec [label="¿Reconocida?", shape=diamond]
+faq [label="¿Coincide con una\nFAQ editable?", shape=diamond]
+mlq [label="Modelo ML:\n¿probabilidad ≥ umbral?", shape=diamond, fillcolor="#E4F1F1", color="#5E9EA0"]
+resp [label="Responder o iniciar flujo\n(servicios, horarios, mis citas,\npreparación, FAQ, saludo)"]
+der [label="Derivar a revisión humana\n(diagnóstico, receta, tratamiento)", fillcolor="#FFF6E5", color="#C9A24D"]
+nent [label="No entendido:\npedir reformular;\ntras 2 intentos, derivar", fillcolor="#FFF6E5", color="#C9A24D"]
+log [label="Registro de uso anonimizado\n(sin texto ni identificadores)", shape=note, fillcolor="#F4F1F2"]
+ini -> val -> alm
+alm -> av [label=" sí"]; alm -> flu [label=" no"]
+flu -> paso [label=" sí"]; paso -> conf; conf -> reg [label=" sí"]; conf -> no [label=" no"]
+flu -> reglas [label=" no"]; reglas -> rec
+rec -> resp [label=" sí"]; rec -> faq [label=" no"]; faq -> resp [label=" sí"]; faq -> mlq [label=" no"]
+mlq -> resp [label=" sí"]; mlq -> nent [label=" no"]; resp -> der [label=" si es\n sensible", style=dashed]
+{rank=same; av; flu} {rank=same; reg; no} {rank=same; resp; nent}
+reg -> log [style=dotted]; no -> log [style=dotted]; resp -> log [style=dotted]; nent -> log [style=dotted]
+
+}

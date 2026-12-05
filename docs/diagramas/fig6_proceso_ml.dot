@@ -1,0 +1,22 @@
+digraph G {
+graph [fontname="DejaVu Sans", bgcolor="white", pad="0.3"]
+node [fontname="DejaVu Sans", fontsize=11, color="#C45C7A", fontcolor="#3B2F34"]
+edge [fontname="DejaVu Sans", fontsize=10, color="#7a6a71", fontcolor="#3B2F34"]
+
+rankdir=TB; nodesep=0.2; ranksep=0.22; size="7.2,10"
+node [shape=box, style="rounded,filled", fillcolor="#FBEFF2", fontsize=13, margin="0.1,0.05"]
+edge [fontsize=11]
+subgraph cluster_a { label="Entrenamiento (python -m ml.entrenar)"; style="rounded"; color="#C45C7A";
+ d1 [label="Plantillas inventadas\n(11 intenciones)"]; d2 [label="Dataset SINTÉTICO\n(variantes + errores de escritura)"]; d3 [label="División por plantilla\n80 % entrenamiento / 20 % prueba"];
+ d4 [label="TF-IDF palabras (1-2)\n+ caracteres (2-5)"]; d5 [label="4 modelos comparados\n(validación cruzada por plantilla)"]; d6 [label="Búsqueda de\nhiperparámetros\n(GridSearchCV)"];
+ d7 [label="Evaluación:\naccuracy, precision,\nrecall, F1, matriz"]; d8 [label="Guardar con joblib\n+ métricas JSON", shape=note, fillcolor="#FFF6E5"] }
+subgraph cluster_b { label="Uso en la aplicación"; style="rounded"; color="#5E9EA0";
+ u1 [label="Mensaje de la paciente", shape=ellipse, fillcolor="white"]; u2 [label="¿Signo de alarma?\n(reglas de seguridad)", shape=diamond, fillcolor="#F6D9DD", color="#BB4444"];
+ u3 [label="¿Reglas reconocen\nla intención?", shape=diamond, fillcolor="#E4F1F1", color="#5E9EA0"]; u4 [label="Modelo ML:\nintención + probabilidad", fillcolor="#E4F1F1", color="#5E9EA0"];
+ u5 [label="¿Probabilidad ≥ umbral?", shape=diamond, fillcolor="#E4F1F1", color="#5E9EA0"]; u6 [label="Acción del asistente\n(guiada y con confirmación)", fillcolor="#E4F1F1", color="#5E9EA0"]; u7 [label="Pedir reformular /\nderivar a la obstetra", fillcolor="#FFF6E5"] }
+d1 -> d2 -> d3 -> d4 -> d5 -> d6 -> d7 -> d8
+d8 -> u4 [style=dashed, label="carga el modelo"]
+u1 -> u2; u2 -> u6 [label="sí → aviso de urgencia\n(el modelo NO decide)", color="#BB4444", fontcolor="#BB4444"]; u2 -> u3 [label="no"]
+u3 -> u6 [label="sí"]; u3 -> u4 [label="no"]; u4 -> u5; u5 -> u6 [label="sí"]; u5 -> u7 [label="no"]
+
+}

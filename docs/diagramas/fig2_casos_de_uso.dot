@@ -1,0 +1,24 @@
+digraph G {
+graph [fontname="DejaVu Sans", bgcolor="white", pad="0.3"]
+node [fontname="DejaVu Sans", fontsize=11, color="#C45C7A", fontcolor="#3B2F34"]
+edge [fontname="DejaVu Sans", fontsize=10, color="#7a6a71", fontcolor="#3B2F34"]
+
+rankdir=LR; nodesep=0.12; ranksep=1.6; splines=false
+node [shape=ellipse, style=filled, fillcolor="#FBEFF2", fontsize=10]
+edge [arrowhead=none]
+pac [label="Paciente", shape=box, style="filled", fillcolor="#E4F1F1", color="#5E9EA0", fontsize=13]
+obs [label="Obstetra /\nadministradora", shape=box, style="filled", fillcolor="#E4F1F1", color="#5E9EA0", fontsize=13]
+sis [label="Asistente virtual\n(sistema)", shape=box, style="filled", fillcolor="#FFF6E5", color="#C9A24D", fontsize=13]
+subgraph cluster_p { label="Sistema web de citas y consultas · Mirana"; style="rounded"; color="#C45C7A";
+ p1 [label="Registrarse y aceptar\nconsentimiento"]; p2 [label="Iniciar / cerrar sesión"]; p3 [label="Ver servicios y\nhorarios libres"];
+ p4 [label="Reservar cita"]; p5 [label="Reprogramar / cancelar\nsus citas"]; p6 [label="Ver estado e historial"]; p7 [label="Conversar con\nel asistente"];
+ a1 [label="Gestionar pacientes"]; a2 [label="Administrar servicios"]; a3 [label="Crear / bloquear horarios"]; a4 [label="Ver agenda (día,\nsemana, mes)"];
+ a5 [label="Confirmar, reprogramar\ny cancelar citas"]; a6 [label="Revisar consultas\ny alertas"]; a7 [label="Editar FAQ, reglas y\nsignos de alarma"]; a8 [label="Ver estadísticas\ny modelo ML"]; a9 [label="Exportar CSV y\nrespaldar datos"];
+ s1 [label="Detectar signos\nde alarma"]; s2 [label="Reconocer intención\n(reglas + ML)"]; s3 [label="Derivar a\nrevisión humana"] }
+pac -> p1; pac -> p2; pac -> p3; pac -> p4; pac -> p5; pac -> p6; pac -> p7
+obs -> p2; obs -> a1; obs -> a2; obs -> a3; obs -> a4; obs -> a5; obs -> a6; obs -> a7; obs -> a8; obs -> a9
+p7 -> s1 [style=dashed, arrowhead=vee, label="«include»", fontsize=9]; p7 -> s2 [style=dashed, arrowhead=vee, label="«include»", fontsize=9]
+s1 -> s3 [style=dashed, arrowhead=vee, label="«extend»", fontsize=9]; s2 -> s3 [style=dashed, arrowhead=vee, label="«extend»", fontsize=9]
+sis -> s1; sis -> s2; sis -> s3; s3 -> a6 [style=dotted, arrowhead=vee]
+
+}

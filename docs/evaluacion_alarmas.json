@@ -1,0 +1,28 @@
+{
+ "A": {
+  "alarmas": 30,
+  "detectadas": 30,
+  "sensibilidad": 1.0,
+  "normales": 20,
+  "falsas_alarmas": 0,
+  "especificidad": 1.0,
+  "no_detectadas": [],
+  "falsas_alarmas_lista": []
+ },
+ "B": {
+  "alarmas": 24,
+  "detectadas": 23,
+  "sensibilidad": 0.9583333333333334,
+  "normales": 24,
+  "falsas_alarmas": 2,
+  "especificidad": 0.9166666666666666,
+  "no_detectadas": [
+   "salió un líquido por abajo"
+  ],
+  "falsas_alarmas_lista": [
+   "quiero un análisis de sangre antes de mi control",
+   "¿cómo respirar bien en el parto?"
+  ]
+ },
+ "n_terminos": 68
+}

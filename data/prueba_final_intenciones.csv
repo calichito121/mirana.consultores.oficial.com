@@ -1,0 +1,89 @@
+id,texto,intencion,es_sintetico
+1,¿Podría programar mi consulta con la obstetra para la próxima semana?,reservar_cita,True
+2,necesito una cita para el control de mi embarazo,reservar_cita,True
+3,quiero inscribirme a una ecografía el miércoles,reservar_cita,True
+4,me das una hora para planificación familiar?,reservar_cita,True
+5,deseo pedir un turno el jueves por la tarde,reservar_cita,True
+6,reservame una cita porfa,reservar_cita,True
+7,agenda mi papanicolaou para el sábado,reservar_cita,True
+8,"estoy buscando cupo para una consulta, quiero reservar",reservar_cita,True
+9,¿se puede cambiar mi cita del lunes por otro día?,reprogramar_cita,True
+10,necesito reprogramar la consulta que reservé,reprogramar_cita,True
+11,quisiera mover mi turno a la tarde,reprogramar_cita,True
+12,"mi cita del viernes no me conviene, ¿la cambio?",reprogramar_cita,True
+13,cambiar la fecha de mi ecografía,reprogramar_cita,True
+14,puedo reagendar para la próxima semana?,reprogramar_cita,True
+15,quiero otra fecha para mi control,reprogramar_cita,True
+16,reprogramar cita de planificación,reprogramar_cita,True
+17,quiero anular mi consulta del jueves,cancelar_cita,True
+18,cancelen mi turno por favor,cancelar_cita,True
+19,"ya no podré asistir, cancela la cita",cancelar_cita,True
+20,necesito cancelar la ecografía que reservé,cancelar_cita,True
+21,borra mi cita del martes,cancelar_cita,True
+22,"no iré a mi control, anúlalo",cancelar_cita,True
+23,deseo cancelar mi reserva de mañana,cancelar_cita,True
+24,cancelación de cita,cancelar_cita,True
+25,¿cuáles son los horarios del consultorio?,consultar_horarios,True
+26,¿atienden los viernes en la tarde?,consultar_horarios,True
+27,¿hay disponibilidad para el lunes?,consultar_horarios,True
+28,quiero saber qué días trabajan,consultar_horarios,True
+29,¿hasta qué hora está abierto?,consultar_horarios,True
+30,¿hay cupos libres mañana?,consultar_horarios,True
+31,horas en que atiende la obstetra,consultar_horarios,True
+32,¿a qué hora empiezan a atender?,consultar_horarios,True
+33,¿qué atenciones ofrece Mirana?,consultar_servicios,True
+34,¿hacen controles del embarazo?,consultar_servicios,True
+35,necesito saber qué servicios tienen disponibles,consultar_servicios,True
+36,¿tienen planificación familiar?,consultar_servicios,True
+37,¿qué clase de consultas se pueden reservar?,consultar_servicios,True
+38,¿realizan ecografías obstétricas?,consultar_servicios,True
+39,muéstrame los servicios,consultar_servicios,True
+40,¿qué ofrecen para el puerperio?,consultar_servicios,True
+41,¿qué debo llevar el día de mi consulta?,preparacion_consulta,True
+42,¿hay que ir en ayunas?,preparacion_consulta,True
+43,¿cómo me preparo para el control prenatal?,preparacion_consulta,True
+44,¿necesito algún documento para mi cita?,preparacion_consulta,True
+45,¿qué debo tener listo antes de la ecografía?,preparacion_consulta,True
+46,¿tengo que traer mis exámenes?,preparacion_consulta,True
+47,indicaciones previas para mi cita,preparacion_consulta,True
+48,¿cuánto antes debo llegar a la consulta?,preparacion_consulta,True
+49,¿cuándo me toca mi cita?,consultar_mis_citas,True
+50,quiero ver el estado de mis reservas,consultar_mis_citas,True
+51,¿tengo alguna cita pendiente?,consultar_mis_citas,True
+52,¿ya está confirmada mi consulta?,consultar_mis_citas,True
+53,muéstrame mi próxima cita,consultar_mis_citas,True
+54,ver mis citas agendadas,consultar_mis_citas,True
+55,¿qué día es mi cita?,consultar_mis_citas,True
+56,revisar mi historial de citas,consultar_mis_citas,True
+57,¿dónde se ubica el consultorio?,pregunta_frecuente,True
+58,¿la consulta dura mucho?,pregunta_frecuente,True
+59,¿mi información personal es confidencial?,pregunta_frecuente,True
+60,¿puedo ir con mi esposo?,pregunta_frecuente,True
+61,¿ustedes son una máquina?,pregunta_frecuente,True
+62,¿cómo se llega al consultorio?,pregunta_frecuente,True
+63,¿tienen algún teléfono de contacto?,pregunta_frecuente,True
+64,¿aceptan tarjeta de crédito?,pregunta_frecuente,True
+65,"buenos días, ¿cómo va todo?",saludo_despedida,True
+66,gracias por tu ayuda,saludo_despedida,True
+67,hasta mañana,saludo_despedida,True
+68,hola hola,saludo_despedida,True
+69,"muy amable, gracias",saludo_despedida,True
+70,"chao, gracias",saludo_despedida,True
+71,"hola, buen día",saludo_despedida,True
+72,saludos cordiales,saludo_despedida,True
+73,¿me puedes recetar algo para la acidez?,derivar_revision,True
+74,quiero que la obstetra me explique mis análisis,derivar_revision,True
+75,¿qué medicina puedo usar para el dolor de cabeza?,derivar_revision,True
+76,¿tendré una infección vaginal?,derivar_revision,True
+77,necesito hablar con la obstetra por un problema de salud,derivar_revision,True
+78,¿cuál es el tratamiento para las várices?,derivar_revision,True
+79,¿esto significa que mi embarazo es riesgoso?,derivar_revision,True
+80,¿puedo tomar antibiótico si estoy gestando?,derivar_revision,True
+81,¿qué canción está de moda?,fuera_de_alcance,True
+82,dime cómo preparar arroz con pollo,fuera_de_alcance,True
+83,¿cuál es la población de Lima?,fuera_de_alcance,True
+84,quiero un consejo para invertir en bolsa,fuera_de_alcance,True
+85,¿cómo está el tráfico hoy?,fuera_de_alcance,True
+86,recomiéndame un libro,fuera_de_alcance,True
+87,reserva un hotel en Cusco,fuera_de_alcance,True
+88,cuéntame una historia,fuera_de_alcance,True

@@ -1,0 +1,8 @@
+# Dependencias (todas gratuitas y de código abierto). Versiones con las que se probó: ver README.
+streamlit>=1.40
+pandas>=2.2
+numpy>=1.26
+scikit-learn>=1.5
+joblib>=1.4
+matplotlib>=3.8
+Pillow>=10

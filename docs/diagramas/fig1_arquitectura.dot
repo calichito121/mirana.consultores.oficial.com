@@ -1,0 +1,25 @@
+digraph G {
+graph [fontname="DejaVu Sans", bgcolor="white", pad="0.3"]
+node [fontname="DejaVu Sans", fontsize=11, color="#C45C7A", fontcolor="#3B2F34"]
+edge [fontname="DejaVu Sans", fontsize=10, color="#7a6a71", fontcolor="#3B2F34"]
+
+rankdir=TB; nodesep=0.25; ranksep=0.4; size="7.2,10"
+node [shape=box, style="rounded,filled", fillcolor="#FBEFF2", fontsize=13, margin="0.12,0.07"]
+edge [fontsize=11]
+pac [label="Paciente\n(navegador / celular)", shape=ellipse, fillcolor="white"]
+obs [label="Obstetra / administradora\n(navegador)", shape=ellipse, fillcolor="white"]
+{rank=same; pac; obs}
+subgraph cluster_ui { label="Presentación · Streamlit (app.py, ui/)"; fontsize=13; style="rounded,filled"; fillcolor="#FFFDFD"; color="#C45C7A";
+  r [label="Enrutador por rol\n(sesión e inactividad)"]; vp [label="Área de la paciente"]; va [label="Panel de la obstetra"]; {rank=same; vp; va} }
+subgraph cluster_neg { label="Negocio y seguridad (modules/)"; fontsize=13; style="rounded,filled"; fillcolor="#FFFDFD"; color="#C45C7A";
+  perm [label="permisos.py\ncontrol por rol"]; auth [label="auth + seguridad\nscrypt, validación"]; neg [label="pacientes, servicios, agenda,\ncitas, alertas, reportes"]; {rank=same; perm; auth} }
+subgraph cluster_ia { label="Asistente virtual (modules/asistente/)"; fontsize=13; style="rounded,filled"; fillcolor="#F4FAFA"; color="#5E9EA0";
+  seg [label="1. Signos de alarma\n(prioridad absoluta)", fillcolor="#F6D9DD"]; reg [label="2. Reglas y conocimiento\nexperto (editables)", fillcolor="#E4F1F1"];
+  ml [label="3. Modelo ML de intención\n(apoyo, joblib)", fillcolor="#E4F1F1"]; fsm [label="Máquina de estados\n(reservar, reprogramar, cancelar)", fillcolor="#E4F1F1"]; {rank=same; seg; reg} {rank=same; ml; fsm} }
+db [label="SQLite\nusuarios, pacientes, citas, servicios, disponibilidad,\nalertas, FAQ, reglas, uso anonimizado, actividad", shape=cylinder, fillcolor="#FFF6E5"]
+subgraph cluster_off { label="Fuera de línea"; fontsize=12; style="rounded,dashed"; color="#999999"; tr [label="ml/entrenar.py\nscikit-learn", fillcolor="#F4F1F2"]; mod [label="models/*.joblib\n+ métricas JSON", shape=note, fillcolor="#F4F1F2"] }
+pac -> r; obs -> r; r -> vp; r -> va; vp -> perm; va -> perm; perm -> neg; auth -> neg [style=dashed]
+vp -> seg [label=" chat"]; seg -> reg [label=" sin alarma"]; reg -> ml [label=" no reconoce"]; reg -> fsm; ml -> fsm; fsm -> neg
+neg -> db; seg -> db [label=" alerta", style=dashed]; tr -> mod; mod -> ml [label=" carga", style=dashed]
+
+}
