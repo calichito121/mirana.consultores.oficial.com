@@ -28,7 +28,7 @@ def mostrar(conn, actor: dict) -> None:
         from ui import sesion
         sesion.cerrar()
         st.rerun()
-    st.sidebar.caption("Prototipo académico · datos sintéticos")
+    st.sidebar.caption("")
     {"🏠 Inicio": _inicio, "🩺 Servicios y horarios": _servicios, "📅 Reservar cita": _reservar,
      "🗂️ Mis citas": _mis_citas, "🤖 Asistente virtual con IA": lambda c, a: chat.mostrar_chat(c, a),
      "👤 Mi perfil y privacidad": _perfil}[pagina](conn, actor)
