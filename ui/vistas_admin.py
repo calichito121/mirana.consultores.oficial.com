@@ -32,7 +32,7 @@ def mostrar(conn, actor: dict) -> None:
         from ui import sesion
         sesion.cerrar()
         st.rerun()
-    st.sidebar.caption("Prototipo académico · datos sintéticos")
+    st.sidebar.caption("-")
     {"📊 Dashboard": _dashboard, "👩 Pacientes": _pacientes, "📅 Agenda y citas": _agenda, "🩺 Servicios": _servicios,
      "🕘 Horarios y bloqueos": _horarios, "🔔 Consultas y alertas": asist.consultas_y_alertas,
      "🤖 Configurar asistente": asist.configurar, "📰 Contenido y anuncios": asist.contenido, "📈 Estadísticas y ML": asist.estadisticas,
